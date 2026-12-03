@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio</title>
+<meta name="description" content="Portafolio de proyectos de diseño de interfaces, conectado automáticamente a GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;600&family=Caveat:wght@600&display=swap">
+<style>
+  :root{
+    --cielo:#8FD3FF; --cielo2:#BFE6FF; --cielo3:#E8F6FF; --azul:#2E8BD8; --azul-osc:#1B4F86;
+    --blanco:#FFFFFF; --nube:#F7FCFF; --rosa:#FF9ECF; --lila:#C9B6FF; --texto:#1E3A5F; --suave:#4F6E91;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;color:var(--texto);font-family:'Nunito',Arial,sans-serif;line-height:1.55;
+    background:linear-gradient(180deg,#7CC8FF 0%,#B6E2FF 38%,#E3F4FF 70%,#FFFFFF 100%);background-attachment:fixed;min-height:100vh;overflow-x:hidden}
+  a{color:inherit}
+  .envoltura{max-width:1120px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* nubes y destellos de fondo */
+  .cielo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .nube{position:absolute;background:#fff;border-radius:999px;opacity:.85;filter:blur(1px);animation:flota linear infinite}
+  .nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .nube::before{width:55%;height:160%;left:12%;bottom:20%}
+  .nube::after{width:40%;height:130%;right:14%;bottom:25%}
+  @keyframes flota{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+  .destello{position:absolute;color:#fff;font-size:18px;text-shadow:0 0 8px #fff,0 0 14px var(--cielo);animation:titila 2.4s ease-in-out infinite}
+  @keyframes titila{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+
+  /* navegación tipo barra brillante */
+  nav{position:sticky;top:12px;z-index:10;margin:12px auto 0;max-width:1120px;padding:0 24px}
+  nav .barra{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 22px;border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(232,246,255,.9));border:2px solid #fff;
+    box-shadow:0 6px 24px rgba(46,139,216,.25), inset 0 -3px 0 rgba(143,211,255,.5)}
+  nav .marca{font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;text-decoration:none;color:var(--azul)}
+  nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+  nav ul a{text-decoration:none;color:var(--azul-osc);font-size:15px;font-weight:700;padding:7px 14px;border-radius:999px}
+  nav ul a:hover{background:var(--cielo3)}
+
+  /* portada estilo perfil */
+  .portada{padding:70px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+  .marco{position:relative;padding:10px;border-radius:50%;background:linear-gradient(135deg,#fff,var(--cielo),var(--lila),#fff);box-shadow:0 10px 30px rgba(46,139,216,.35)}
+  .avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;border:4px solid #fff;background:var(--cielo3)}
+  .marco .corazon{position:absolute;right:-6px;bottom:8px;font-size:34px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+  .ceja{font-family:'Pixelify Sans',monospace;font-size:15px;letter-spacing:.08em;color:var(--azul);margin:0 0 10px}
+  h1{font-family:'Fredoka',sans-serif;font-size:clamp(46px,7.5vw,92px);line-height:1;margin:0 0 16px;font-weight:700;
+    color:#fff;text-shadow:0 3px 0 var(--azul),0 6px 0 rgba(27,79,134,.25),0 0 24px rgba(255,255,255,.8);letter-spacing:.01em}
+  .bio{font-size:19px;color:var(--texto);max-width:600px;margin:0 0 18px;font-weight:600}
+  .estado{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.85);border:2px solid #fff;border-radius:14px;
+    padding:8px 14px;font-size:14px;color:var(--suave);margin-bottom:18px;box-shadow:0 4px 14px rgba(46,139,216,.15)}
+  .estado .punto{width:10px;height:10px;border-radius:50%;background:#5BE37D;box-shadow:0 0 8px #5BE37D}
+  .estado b{color:var(--azul-osc)}
+  .datos{display:flex;flex-wrap:wrap;gap:10px}
+  .pastilla{font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.8);border:2px solid #fff;color:var(--azul-osc);text-decoration:none}
+  a.pastilla:hover{background:#fff}
+  .boton,.enlaces a.demo{display:inline-block;font-weight:800;text-decoration:none;color:#fff;border-radius:999px;padding:11px 22px;
+    background:linear-gradient(180deg,#9BDCFF 0%,#3FA2EE 50%,#2E8BD8 51%,#5BB8FF 100%);border:2px solid #fff;
+    box-shadow:0 4px 12px rgba(46,139,216,.4), inset 0 1px 0 rgba(255,255,255,.7);text-shadow:0 1px 1px rgba(0,0,0,.2)}
+  .boton:hover,.enlaces a.demo:hover{filter:brightness(1.07)}
+
+  /* secciones */
+  section{padding:46px 0}
+  h2{font-family:'Fredoka',sans-serif;font-size:clamp(30px,4vw,44px);margin:0 0 6px;color:var(--azul-osc)}
+  h2::after{content:" ✦";color:var(--rosa)}
+  .subt{color:var(--suave);margin:0 0 26px;font-weight:600}
+
+  /* ventanitas estilo 2000s */
+  .ventana{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:18px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(46,139,216,.22);display:flex;flex-direction:column}
+  .titulo-ventana{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;font-family:'Pixelify Sans',monospace;font-size:13px;color:#fff;
+    background:linear-gradient(180deg,#8ED2FF,#4AA8F0);border-bottom:2px solid #fff}
+  .titulo-ventana .botones{display:flex;gap:5px}
+  .titulo-ventana .botones i{width:12px;height:12px;border-radius:50%;background:#fff;opacity:.85;display:block}
+  .titulo-ventana .botones i:last-child{background:var(--rosa);opacity:1}
+
+  /* filtros y grilla */
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+  .tarjeta{transition:transform .2s}
+  .tarjeta:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .tarjeta .cuerpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .tarjeta h3{font-family:'Fredoka',sans-serif;font-size:20px;margin:0;word-break:break-word;color:var(--azul-osc)}
+  .desc{color:var(--suave);font-size:15px;margin:0;flex:1}
+  .meta{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--suave);font-weight:600}
+  .lenguaje::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,#999);margin-right:6px;vertical-align:-1px}
+  .temas{display:flex;flex-wrap:wrap;gap:6px}
+  .tema{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--cielo3);color:var(--azul)}
+  .tema:nth-child(2n){background:#FFE8F4;color:#C2468A}
+  .enlaces{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+  .enlaces a{font-size:14px;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;border:2px solid var(--cielo2);color:var(--azul-osc);background:#fff}
+  .enlaces a.demo{padding:9px 18px}
+
+  .vacio{padding:26px;border:2px dashed #fff;border-radius:18px;color:var(--azul-osc);text-align:center;background:rgba(255,255,255,.6);font-weight:600}
+  .esqueleto{height:190px;border-radius:18px;background:linear-gradient(90deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.5) 100%);background-size:200% 100%;animation:brillo 1.4s infinite}
+  @keyframes brillo{to{background-position:-200% 0}}
+
+  /* usuario manual */
+  #conectar{display:none;max-width:540px;margin:90px auto;text-align:center;padding:0 24px;position:relative;z-index:1}
+  #conectar .cuerpo{padding:30px}
+  #conectar form{display:flex;gap:10px;margin-top:20px}
+  #conectar input{flex:1;font:inherit;padding:12px 18px;border-radius:999px;border:2px solid var(--cielo2);background:#fff;color:var(--texto)}
+  #conectar button{font:inherit;font-weight:800;padding:12px 22px;border-radius:999px;border:2px solid #fff;color:#fff;cursor:pointer;
+    background:linear-gradient(180deg,#9BDCFF 0%,#3FA2EE 50%,#2E8BD8 51%,#5BB8FF 100%)}
+
+  footer{padding:30px 0 50px;color:var(--azul-osc);font-size:14px;font-weight:600;position:relative;z-index:1}
+  footer .envoltura{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center}
+  .contador{font-family:'Pixelify Sans',monospace;background:#1E3A5F;color:#8FFFD9;padding:4px 10px;border-radius:6px;letter-spacing:.12em}
+
+  @media (max-width:760px){
+    .portada{grid-template-columns:1fr;padding-top:40px;gap:24px;justify-items:start}
+    .avatar{width:130px;height:130px}
+    nav ul a{padding:6px 8px;font-size:14px}
+    nav ul li:nth-child(n+3){display:none}
+    nav .marca{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="cielo" id="cielo" aria-hidden="true"></div>
+
+<nav>
+  <div class="barra">
+    <a class="marca" href="#" id="marca">☁ Portafolio</a>
+  </div>
+</nav>
+
+<!-- se muestra solo si no se puede detectar el usuario -->
+<div id="conectar"><div class="ventana"><div class="titulo-ventana"><span>conectar.exe</span><span class="botones"><i></i><i></i><i></i></span></div><div class="cuerpo">
+  <p class="ceja">✦ conectar con GitHub ✦</p>
+  <h2>¿Cuál es tu usuario de GitHub?</h2>
+  <p class="subt">Cuando publiques esta página en <b>tuusuario.github.io</b>, tu usuario se detecta solo.</p>
+  <form id="formUsuario">
+    <input id="inputUsuario" placeholder="por ejemplo: antoniaaracena" autocomplete="off" required>
+    <button>Conectar</button>
+  </form>
+</div></div></div>
+
+<main id="contenido" class="envoltura">
+  <header class="portada">
+    <div class="marco"><img class="avatar" id="avatar" alt=""><span class="corazon">💙</span></div>
+    <div>
+      <p class="ceja">✦ diseño de interfaces · UAI ✦</p>
+      <h1 id="nombre">Cargando…</h1>
+      <p class="bio" id="bio"></p>
+      <div class="estado"><span class="punto"></span><span>Conectada · <b>♪ creando cosas lindas con código</b></span></div>
+      <div class="datos" id="datos"></div>
+    </div>
+  </header>
+
+  <section id="proyectos">
+    <h2>Mis proyectos</h2>
+    <p class="subt" id="resumen">Del más reciente al más antiguo.</p>
+    <div class="grilla" id="grilla">
+      <div class="esqueleto"></div><div class="esqueleto"></div><div class="esqueleto"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span id="pie">Portafolio</span>
+    <span>✦ sincronizado con GitHub <span id="actualizado"></span> ✦</span>
+    <span class="contador" id="contador">tus visitas 000001</span>
+  </div>
+</footer>
+
+<script>
+/* =================================================================
+   CONFIGURACIÓN (opcional)
+   -----------------------------------------------------------------
+   - usuario: déjalo vacío para que se detecte solo desde la URL
+     (tuusuario.github.io). Escríbelo si publicas en otro dominio.
+   - ocultar: repos que no quieres mostrar.
+   ================================================================= */
+const CONFIG = {
+  usuario: '',
+  ocultar: []
+};
+
+const COLORES = { JavaScript:'#f1e05a', HTML:'#e34c26', CSS:'#563d7c', TypeScript:'#3178c6',
+  Python:'#3572A5', 'C#':'#178600', 'C++':'#f34b7d', Java:'#b07219', Processing:'#0096D8',
+  Shell:'#89e051', Vue:'#41b883', Svelte:'#ff3e00', GLSL:'#5686a5', Jupyter:'#DA5B0B', 'Jupyter Notebook':'#DA5B0B' };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bonito = n => n.replace(/[-_]+/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+const fecha = iso => new Date(iso).toLocaleDateString('es-CL', { day:'numeric', month:'short', year:'numeric' });
+
+// ---------- 1. detectar el usuario ----------
+function detectarUsuario() {
+  const q = new URLSearchParams(location.search).get('usuario');
+  if (q) return q;
+  if (CONFIG.usuario) return CONFIG.usuario;
+  const m = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);
+  if (m) return m[1];
+  try { return localStorage.getItem('portafolio-usuario') || ''; } catch { return ''; }
+}
+
+// ---------- 2. pedir datos a GitHub (con caché de 10 min) ----------
+async function api(ruta) {
+  const clave = 'gh:' + ruta;
+  try {
+    const c = JSON.parse(sessionStorage.getItem(clave) || 'null');
+    if (c && Date.now() - c.t < 10 * 60 * 1000) return c.d;
+  } catch {}
+  const r = await fetch('https://api.github.com' + ruta, { headers: { Accept: 'application/vnd.github+json' } });
+  if (r.status === 404) throw new Error('no-existe');
+  if (r.status === 403 || r.status === 429) throw new Error('limite');
+  if (!r.ok) throw new Error('error ' + r.status);
+  const d = await r.json();
+  try { sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), d })); } catch {}
+  return d;
+}
+
+// ---------- 3. dibujar ----------
+function urlDemo(repo, usuario) {
+  if (repo.homepage) return repo.homepage;
+  if (!repo.has_pages) return '';
+  if (repo.name.toLowerCase() === `${usuario.toLowerCase()}.github.io`) return `https://${usuario.toLowerCase()}.github.io/`;
+  return `https://${usuario.toLowerCase()}.github.io/${repo.name}/`;
+}
+
+function tarjeta(repo, usuario) {
+  const demo = urlDemo(repo, usuario);
+  const lang = repo.language ? `<span class="lenguaje" style="--c:${COLORES[repo.language] || '#999'}">${esc(repo.language)}</span>` : '';
+  const temas = (repo.topics || []).filter(t => t !== 'portafolio').slice(0, 4).map(t => `<span class="tema">${esc(t)}</span>`).join('');
+  return `<article class="tarjeta ventana">
+    <div class="titulo-ventana"><span>${esc(repo.name.toLowerCase())}.html</span><span class="botones"><i></i><i></i><i></i></span></div>
+    <div class="cuerpo">
+    <h3>${esc(bonito(repo.name))}</h3>
+    <p class="desc">${esc(repo.description || 'Sin descripción todavía.')}</p>
+    ${temas ? `<div class="temas">${temas}</div>` : ''}
+    <div class="meta">${lang}<span>★ ${repo.stargazers_count}</span><span>Actualizado ${fecha(repo.pushed_at)}</span></div>
+    <div class="enlaces">
+      ${demo ? `<a class="demo" href="${esc(demo)}" target="_blank" rel="noopener">Ver demo</a>` : ''}
+      <a href="${esc(repo.html_url)}" target="_blank" rel="noopener">Código</a>
+    </div>
+    </div>
+  </article>`;
+}
+
+
+let todos = [], filtroLenguaje = 'Todos', busqueda = '', usuarioActual = '';
+
+function pintarGrilla() {
+  const q = busqueda.toLowerCase();
+  const lista = todos.filter(r =>
+    (filtroLenguaje === 'Todos' || r.language === filtroLenguaje) &&
+    (!q || (r.name + ' ' + (r.description || '') + ' ' + (r.topics || []).join(' ')).toLowerCase().includes(q)));
+  $('grilla').innerHTML = lista.length
+    ? lista.map(r => tarjeta(r, usuarioActual)).join('')
+    : '<p class="vacio">No hay proyectos con ese filtro.</p>';
+}
+
+
+function mostrarError(msg) {
+  const html = `<p class="vacio">${msg}</p>`;
+  $('grilla').innerHTML = html;
+}
+
+async function cargar(usuario) {
+  usuarioActual = usuario;
+  try {
+    const [perfil, repos] = await Promise.all([
+      api(`/users/${encodeURIComponent(usuario)}`),
+      api(`/users/${encodeURIComponent(usuario)}/repos?per_page=100&sort=pushed`)
+    ]);
+
+    // perfil
+    const nombre = perfil.name || perfil.login;
+    document.title = `${nombre} · Portafolio`;
+    $('marca').textContent = '☁ ' + nombre;
+    $('nombre').textContent = nombre;
+    $('bio').textContent = perfil.bio || 'Estudiante de diseño. Aquí están mis proyectos de interfaces, interacción y código creativo.';
+    $('avatar').src = perfil.avatar_url;
+    $('avatar').alt = `Foto de perfil de ${nombre}`;
+    $('pie').textContent = `© ${new Date().getFullYear()} ${nombre}`;
+    const datos = [];
+    if (perfil.location) datos.push(`<span class="pastilla">📍 ${esc(perfil.location)}</span>`);
+    datos.push(`<span class="pastilla">${perfil.public_repos} repositorios</span>`);
+    datos.push(`<a class="pastilla" href="${esc(perfil.html_url)}" target="_blank" rel="noopener">@${esc(perfil.login)} en GitHub</a>`);
+    $('datos').innerHTML = datos.join('');
+
+
+    // repos: sin forks, sin archivados, sin los ocultos, sin el propio portafolio
+    const ocultos = CONFIG.ocultar.map(s => s.toLowerCase());
+    todos = repos.filter(r => !r.fork && !r.archived && !ocultos.includes(r.name.toLowerCase())
+      && r.name.toLowerCase() !== `${usuario.toLowerCase()}.github.io`)
+      .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+
+
+    $('resumen').textContent = `${todos.length} proyectos, del más reciente al más antiguo.`;
+    $('actualizado').textContent = 'actualizado ' + new Date().toLocaleTimeString('es-CL', { hour:'2-digit', minute:'2-digit' });
+    pintarGrilla();
+  } catch (e) {
+    if (e.message === 'no-existe') mostrarError(`No encontré el usuario <b>${esc(usuario)}</b> en GitHub.`);
+    else if (e.message === 'limite') mostrarError('GitHub limitó las consultas por un rato (máximo 60 por hora). Vuelve a cargar en unos minutos.');
+    else mostrarError('No se pudo conectar con GitHub. Revisa tu conexión y vuelve a cargar.');
+    $('nombre').textContent = usuario;
+  }
+}
+
+// ---------- decoración: nubes, destellos y contador ----------
+(function decorar() {
+  const cielo = $('cielo');
+  for (let i = 0; i < 6; i++) {
+    const n = document.createElement('div'); n.className = 'nube';
+    const w = 120 + Math.random() * 160;
+    n.style.cssText = `width:${w}px;height:${w * .32}px;top:${5 + Math.random() * 80}%;animation-duration:${60 + Math.random() * 60}s;animation-delay:${-Math.random() * 90}s`;
+    cielo.appendChild(n);
+  }
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('span'); d.className = 'destello'; d.textContent = i % 3 ? '✦' : '✧';
+    d.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-delay:${-Math.random() * 2.4}s`;
+    cielo.appendChild(d);
+  }
+  try {
+    const v = (+localStorage.getItem('portafolio-visitas') || 0) + 1;
+    localStorage.setItem('portafolio-visitas', v);
+    $('contador').textContent = 'tus visitas ' + String(v).padStart(6, '0');
+  } catch {}
+})();
+
+// ---------- 4. inicio ----------
+const usuario = detectarUsuario();
+if (usuario) {
+  cargar(usuario);
+} else {
+  $('contenido').style.display = 'none';
+  $('conectar').style.display = 'block';
+  $('formUsuario').onsubmit = e => {
+    e.preventDefault();
+    const u = $('inputUsuario').value.trim().replace(/^@/, '');
+    if (!u) return;
+    try { localStorage.setItem('portafolio-usuario', u); } catch {}
+    $('conectar').style.display = 'none';
+    $('contenido').style.display = '';
+    cargar(u);
+  };
+}
+</script>
+</body>
+</html>
